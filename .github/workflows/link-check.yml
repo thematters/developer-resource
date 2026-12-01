@@ -1,0 +1,28 @@
+name: Link check
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+  schedule:
+    # Link rot appears without anyone touching the repo, so check weekly too.
+    - cron: '0 1 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  markdown-links:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Check links
+        run: node tools/check-links.mjs
+        env:
+          LINK_CHECK_TIMEOUT_MS: '15000'
+          LINK_CHECK_CONCURRENCY: '8'
