@@ -1,5 +1,9 @@
 # Viewing Documentation 
 
+## api
+
+[API quickstart](./api-quickstart.md) — endpoint, auth header, verified example requests.
+
 ## database
 
 1. clone this repo
