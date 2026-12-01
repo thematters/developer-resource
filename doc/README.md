@@ -10,7 +10,7 @@
 
 ## database
 
-1. Install [Java](https://java.com/en/download/manual.jsp), [PostgreSQL JDBC driver](https://jdbc.postgresql.org/download.html) and [SchemaSpy](http://schemaspy.org/).
+1. Install [Java](https://java.com/en/download/manual.jsp), [PostgreSQL JDBC driver](https://jdbc.postgresql.org/download/) and [SchemaSpy](http://schemaspy.org/).
 2. For example for SchemaSpy 6.1.0 and JDBC driver 42.2.14, write documentation to `db` folder with
 
 ```
@@ -20,3 +20,16 @@ java -jar schemaspy-6.1.0.jar -t pgsql \
   -dp ./postgresql-42.2.14.jar \
   -vizjs -renderer :cairo -norows
 ```
+
+# Checking links
+
+This repo is mostly a list of links, and links die silently. To check them:
+
+```
+node tools/check-links.mjs
+```
+
+It scans every Markdown file, reports 404s and broken local files/anchors, and
+exits non-zero on failures. `--offline` skips the network, `--verbose` lists every
+link, `--help` shows the rest. No dependencies and no install step (Node 18+). It
+runs on every push and once a week in CI.
